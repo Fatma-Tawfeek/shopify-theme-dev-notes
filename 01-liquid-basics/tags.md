@@ -63,6 +63,12 @@ Tags decide *what* gets shown: show a "Sold out" badge only when a product is un
   </p>
 {% endfor %}
 
+{% comment %} capture stores a whole block of content, not just one value {% endcomment %}
+{%- capture welcome -%}
+  Hi {{ customer.first_name }}, you have {{ cart.item_count }} items in your cart.
+{%- endcapture -%}
+<p>{{ welcome }}</p>
+
 {% comment %} continue skips one item, break stops the loop {% endcomment %}
 {% for item in collection.products %}
   {% unless item.available %}{% continue %}{% endunless %}
@@ -88,6 +94,7 @@ Tags decide *what* gets shown: show a "Sold out" badge only when a product is un
 - **Loops over `collection.products` stop at 50 items** unless you wrap them in `paginate`.
 - **`tablerow` builds the table for you.** It outputs the `<tr>` and `<td>` tags itself, so use it inside a `<table>`. It can work for a table like the cart's, but modern themes like Horizon build the cart with a plain `for` loop instead.
 - **Use `render`, not `include`.** `include` is deprecated. See [`render` vs `include`](render-vs-include.md).
+- **`assign` vs `capture`.** Use `assign` for a single value and `capture` to build text from several values, tags or HTML. `capture` keeps the spaces and line breaks inside it, so write `{%- capture -%}` or print it with `| strip`.
 - **Inside `{% liquid %}` you can't use `{{ }}`.** Use `echo` to print instead.
 
 ---
