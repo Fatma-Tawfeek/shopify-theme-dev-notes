@@ -25,7 +25,7 @@ Tags decide *what* gets shown: show a "Sold out" badge only when a product is un
 | Type | Tags | Used for |
 |---|---|---|
 | **Conditional** | `if` · `unless` · `case` | Showing content only when a condition is true |
-| **Iteration** | `for` · `paginate` · `tablerow` | Looping through lists, and splitting long lists into pages |
+| **Iteration** | `for` · `break` · `continue` · `paginate` · `tablerow` | Looping through lists, skipping or stopping early, and splitting long lists into pages |
 | **Variable** | `assign` · `capture` · `increment` | Storing values to reuse later |
 | **Theme** | `render` · `section` · `layout` · `content_for` | Bringing other theme files into the page, like calling a snippet inside a section |
 | **HTML** | `form` · `style` | Generating Shopify forms (cart, contact, login) and editor-aware CSS |
@@ -61,6 +61,13 @@ Tags decide *what* gets shown: show a "Sold out" badge only when a product is un
     {{ forloop.index }}. {{ item.title }}
     {% if item.compare_at_price > item.price %}({{ sale_label }}){% endif %}
   </p>
+{% endfor %}
+
+{% comment %} continue skips one item, break stops the loop {% endcomment %}
+{% for item in collection.products %}
+  {% unless item.available %}{% continue %}{% endunless %}
+  <p>{{ item.title }}</p>
+  {% if forloop.index == 4 %}{% break %}{% endif %}
 {% endfor %}
 
 {% comment %} Theme: call a snippet inside a section {% endcomment %}
