@@ -30,7 +30,7 @@ New topics are added regularly. Checked items are published.
 - [ ] [Syntax: output vs tags](01-liquid/syntax.md)
 - [x] [Objects](01-liquid/objects.md)
 - [x] [Tags](01-liquid/tags.md)
-- [ ] [Filters](01-liquid/filters.md)
+- [x] [Filters](01-liquid/filters.md)
 - [ ] [Operators and truthy values](01-liquid/operators.md)
 
 ### [02 · Theme structure](02-theme-structure/README.md)
