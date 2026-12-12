@@ -28,14 +28,14 @@
 
 | النوع | أين يتوفر | أمثلة |
 |---|---|---|
-| **عام (Global)** | في كل ملفات Liquid تقريبًا (ما عدا `assets/`) | `shop`، `cart`، `customer`، `settings`، `request`، `routes`، `linklists` |
+| **عام (Global)** | في كل ملفات Liquid تقريبًا، ما عدا فولدر `assets/` | `shop`، `cart`، `customer`، `settings`، `request`، `routes`، `linklists` |
 | **خاص بقالب معيّن** | في الصفحة المطابقة فقط | `product` في صفحات المنتجات، `collection` في صفحات المجموعات، `article` في صفحات المقالات |
 | **متداخل (Nested)** | داخل object آخر | `product.variants`، `collection.products`، `blog.articles` |
 | **داخل الحلقات** | داخل `for` فقط | `forloop.index`، `forloop.first`، `forloop.last` |
 
 ## الكود
 
-section يمكنك إضافتها لصفحة المنتج لترى الـ objects وهي تعمل:
+هذه section يمكنك إضافتها لصفحة المنتج لترى الـ objects وهي تعمل:
 
 </div>
 
@@ -68,9 +68,9 @@ section يمكنك إضافتها لصفحة المنتج لترى الـ object
 ## انتبه
 
 - **الأسعار بالسنت.** `{{ product.price }}` يعرض `2500` وليس `25.00`. أضف فلتر `money` دائمًا.
-- **`customer` فارغ للزوار.** ضعه داخل `{% if customer %}` قبل استخدام خصائصه.
-- **`product` موجود في صفحات المنتجات فقط.** في أي صفحة أخرى يكون فارغًا. لعرض منتج في صفحة أخرى، استخدم إعدادًا من نوع `product` في الـ schema الخاص بالـ section.
-- **`settings` لإعدادات الثيم فقط.** إعدادات الـ section موجودة في `section.settings`، وإعدادات الـ block في `block.settings`.
+- **الـ `customer` فارغ للزوار.** ضعه داخل `{% if customer %}` قبل استخدام خصائصه.
+- **الـ `product` موجود في صفحات المنتجات فقط.** في أي صفحة أخرى يكون فارغًا. لعرض منتج في صفحة أخرى، استخدم إعدادًا من نوع `product` في الـ schema الخاص بالـ section.
+- **الـ `settings` لإعدادات الثيم فقط.** إعدادات الـ section موجودة في `section.settings`، وإعدادات الـ block في `block.settings`.
 
 ## للمزيد
 
