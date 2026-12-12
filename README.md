@@ -31,7 +31,7 @@ New topics are added regularly. Checked items are published.
 
 ### 01 · Liquid basics
 - [x] [Objects](01-liquid-basics/objects.md)
-- [ ] [Tags](01-liquid-basics/tags.md)
+- [x] [Tags](01-liquid-basics/tags.md)
 - [ ] [Filters](01-liquid-basics/filters.md)
 - [ ] [`render` vs `include`](01-liquid-basics/render-vs-include.md)
 
