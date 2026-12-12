@@ -1,5 +1,3 @@
-**English** | [العربية](README.ar.md)
-
 # Shopify Theme Development Notes
 
 Short, practical notes on building Shopify themes: Liquid, Online Store 2.0, Horizon theme blocks, metafields, and the JavaScript APIs you'll use every day.

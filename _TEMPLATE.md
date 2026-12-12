@@ -1,5 +1,3 @@
-**English** | [العربية](topic-name.ar.md)
-
 # Topic name
 
 > One-sentence summary of the topic.
