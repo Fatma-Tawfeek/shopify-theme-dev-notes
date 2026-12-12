@@ -27,7 +27,7 @@ Tags decide *what* gets shown: show a "Sold out" badge only when a product is un
 | **Conditional** | `if` · `unless` · `case` | Showing content only when a condition is true |
 | **Iteration** | `for` · `break` · `continue` · `paginate` · `tablerow` | Looping through lists, skipping or stopping early, and splitting long lists into pages |
 | **Variable** | `assign` · `capture` · `increment` | Storing values to reuse later |
-| **Theme** | `render` · `section` · `layout` · `content_for` | Bringing other theme files into the page, like calling a snippet inside a section |
+| **Theme** | `render` · `section` · `layout` · `content_for` · `stylesheet` · `javascript` | Bringing other theme files into the page, like calling a snippet inside a section, and adding a section's own CSS and JS |
 | **HTML** | `form` · `style` | Generating Shopify forms (cart, contact, login) and editor-aware CSS |
 | **Syntax** | `comment` · `liquid` · `raw` · `echo` | Comments, writing many tags in one block, and printing Liquid without running it |
 
@@ -93,6 +93,7 @@ Tags decide *what* gets shown: show a "Sold out" badge only when a product is un
 - **The tag is `paginate`, not `pagination`.** It wraps a loop: `{% paginate collection.products by 12 %} ... {% endpaginate %}`.
 - **Loops over `collection.products` stop at 50 items** unless you wrap them in `paginate`.
 - **`tablerow` builds the table for you.** It outputs the `<tr>` and `<td>` tags itself, so use it inside a `<table>`. It can work for a table like the cart's, but modern themes like Horizon build the cart with a plain `for` loop instead.
+- **`stylesheet` vs `style`.** `{% stylesheet %}` holds a section's fixed CSS: Shopify bundles it once, and Liquid doesn't work inside it. `{% style %}` outputs a `<style>` tag where Liquid works, so use it for CSS that depends on settings, like `{{ section.settings.color }}`.
 - **Use `render`, not `include`.** `include` is deprecated. See [`render` vs `include`](render-vs-include.md).
 - **`assign` vs `capture`.** Use `assign` for a single value and `capture` to build text from several values, tags or HTML. `capture` keeps the spaces and line breaks inside it, so write `{%- capture -%}` or print it with `| strip`.
 - **Inside `{% liquid %}` you can't use `{{ }}`.** Use `echo` to print instead.
