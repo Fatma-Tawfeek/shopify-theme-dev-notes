@@ -1,6 +1,6 @@
-# 09 · Extras
+# 09 · Beyond themes
 
-Good to know: topics around the theme that come up in real projects and interviews.
+Things around the theme that come up in real projects and interviews.
 
 - [App blocks](app-blocks.md): how apps add content to themes
 - [Checkout Extensibility](checkout-extensibility.md): customizing checkout now that `checkout.liquid` is gone

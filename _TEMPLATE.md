@@ -2,25 +2,31 @@
 
 > One-sentence summary of the topic.
 
-## What
+## Overview
 
-What it is, in two or three plain sentences.
+What it is and why you'd use it, in two or three plain sentences.
 
-## Why
+## First sub-topic
 
-When you'd use it in a real store. One concrete example.
-
-## Code
+Short explanation, one to three sentences.
 
 ```liquid
-{% comment %} Small, tested example {% endcomment %}
+{% comment %} Small, tested example for this sub-topic only {% endcomment %}
 ```
 
-Where to put it: `sections/` · `blocks/` · `snippets/`
+> [!WARNING]
+> A mistake or surprise that belongs to this sub-topic. Leave it out if there isn't one.
 
-## Gotchas
+## Second sub-topic
 
-- A mistake I made, or something that surprised me
+Short explanation.
+
+```liquid
+{% comment %} Example {% endcomment %}
+```
+
+> [!TIP]
+> Optional: a good practice or shortcut.
 
 ---
 

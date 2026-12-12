@@ -1,7 +1,9 @@
 # 02 · Theme structure
 
-How a theme is organized and what each folder is for.
+How a theme is organized and how a page is put together.
 
-- [Theme folders explained](folders-explained.md): `layout`, `templates`, `sections`, `blocks`, `snippets`, `assets`, `config` and `locales`
+- [Theme folders](folders.md): what each folder is for
+- [Layout](layout.md): `theme.liquid` and the page shell
+- [JSON templates](json-templates.md): how pages are built from sections
 
 [← Back to contents](../README.md)

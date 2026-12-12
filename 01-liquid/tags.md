@@ -1,0 +1,240 @@
+# Tags
+
+> Tags are the logic of Liquid: conditions, loops, variables and more.
+
+## Overview
+
+Liquid has two kinds of syntax:
+
+| Syntax | Delimiters | Does |
+|---|---|---|
+| **Output** | `{{ ... }}` | Prints a value, usually from an [object](objects.md) |
+| **Tags** | `{% ... %}` | Runs logic and prints nothing by itself |
+
+Tags decide *what* gets shown: a "Sold out" badge only when a product is unavailable, a list of products in a collection, a snippet reused across sections.
+
+```liquid
+{{ product.title }}
+{% if product.available %} ... {% endif %}
+```
+
+## Conditional tags
+
+`if`, `unless` and `case` show content only when a condition is true.
+
+```liquid
+{% if product.available %}
+  <button>Add to cart</button>
+{% else %}
+  <span>Sold out</span>
+{% endif %}
+
+{% unless customer %}
+  <a href="{{ routes.account_login_url }}">Log in</a>
+{% endunless %}
+
+{% case product.type %}
+  {% when 'Perfume' %}
+    <p>Free sample included</p>
+  {% else %}
+    <p>Free shipping over $50</p>
+{% endcase %}
+```
+
+> [!TIP]
+> `unless` means "if not". `{% unless customer %}` reads easier than `{% if customer == blank %}`.
+
+## Iteration tags
+
+### `for`
+
+Loops through a list. Inside it, `forloop` tells you the current position.
+
+```liquid
+{% for item in collection.products %}
+  <p>{{ forloop.index }}. {{ item.title }}</p>
+{% endfor %}
+```
+
+> [!WARNING]
+> A loop over `collection.products` stops at 50 items unless you wrap it in `paginate`.
+
+### `continue` and `break`
+
+`continue` skips the current item. `break` stops the loop.
+
+```liquid
+{% for item in collection.products %}
+  {% unless item.available %}{% continue %}{% endunless %}
+  <p>{{ item.title }}</p>
+  {% if forloop.index == 4 %}{% break %}{% endif %}
+{% endfor %}
+```
+
+> [!WARNING]
+> `forloop.index` counts every item, including the ones you skipped. This loop stops at the 4th product in the collection, not after showing 4 available ones.
+
+### `paginate`
+
+Splits a long list into pages.
+
+```liquid
+{% paginate collection.products by 12 %}
+  {% for item in collection.products %}
+    <p>{{ item.title }}</p>
+  {% endfor %}
+  {{ paginate | default_pagination }}
+{% endpaginate %}
+```
+
+> [!WARNING]
+> The tag is `paginate`, not `pagination`.
+
+### `tablerow`
+
+Loops through a list and builds an HTML table.
+
+```liquid
+<table>
+  {% tablerow item in collection.products cols: 3 %}
+    {{ item.title }}
+  {% endtablerow %}
+</table>
+```
+
+> [!WARNING]
+> `tablerow` outputs the `<tr>` and `<td>` tags itself, so put it inside a `<table>`. Modern themes like Horizon rarely use it and build layouts with a plain `for` loop instead.
+
+## Variable tags
+
+### `assign`
+
+Stores a single value.
+
+```liquid
+{% assign sale_label = 'On sale' %}
+<span>{{ sale_label }}</span>
+```
+
+### `capture`
+
+Stores a whole block of content, built from several values, tags or HTML.
+
+```liquid
+{%- capture welcome -%}
+  Hi {{ customer.first_name }}, you have {{ cart.item_count }} items in your cart.
+{%- endcapture -%}
+<p>{{ welcome }}</p>
+```
+
+> [!WARNING]
+> `capture` keeps the spaces and line breaks inside it. Write `{%- capture -%}` with dashes, or print it with `| strip`.
+
+### `increment`
+
+Creates a counter that goes up by one each time you call it.
+
+```liquid
+{% increment card_id %}  {% comment %} 0 {% endcomment %}
+{% increment card_id %}  {% comment %} 1 {% endcomment %}
+```
+
+## Theme tags
+
+### `render`
+
+Brings a snippet into the page, usually inside a section.
+
+```liquid
+{% render 'price', product: product %}
+```
+
+> [!WARNING]
+> A rendered snippet can't see your variables. Pass everything it needs, like `product: product` above.
+
+> [!WARNING]
+> Use `render`, not `include`. `include` is deprecated.
+
+### `section`, `layout` and `content_for`
+
+`section` adds a section to a Liquid file, `layout` picks the layout file a template uses, and `content_for` renders theme blocks or the page content. These are covered in [02 · Theme structure](../02-theme-structure/README.md) and [03 · Building blocks](../03-building-blocks/README.md).
+
+### `stylesheet` and `javascript`
+
+Hold a section's, block's or snippet's own CSS and JS. Shopify bundles them and loads them once.
+
+```liquid
+{% stylesheet %}
+  .featured-product { padding: 2rem; }
+{% endstylesheet %}
+
+{% javascript %}
+  console.log('Featured product loaded');
+{% endjavascript %}
+```
+
+> [!WARNING]
+> Liquid doesn't work inside `stylesheet` or `javascript`. For CSS that depends on settings, use `style` (below).
+
+## HTML tags
+
+### `form`
+
+Generates Shopify forms, such as add to cart, contact and login, with the right action URL and hidden fields.
+
+```liquid
+{% form 'product', product %}
+  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+  <button type="submit">Add to cart</button>
+{% endform %}
+```
+
+### `style`
+
+Outputs a `<style>` tag where Liquid works. The theme editor updates it live when a merchant changes a setting.
+
+```liquid
+{% style %}
+  .banner { background: {{ section.settings.background_color }}; }
+{% endstyle %}
+```
+
+## Syntax tags
+
+### `comment`
+
+Notes that never reach the page.
+
+```liquid
+{% comment %} This text is not rendered {% endcomment %}
+```
+
+### `liquid` and `echo`
+
+`liquid` lets you write many tags in one block without delimiters. Use `echo` to print inside it.
+
+```liquid
+{% liquid
+  assign count = cart.item_count
+  if count > 0
+    echo 'You have items in your cart'
+  endif
+%}
+```
+
+> [!WARNING]
+> Inside `{% liquid %}` you can't use `{{ }}`. Use `echo` instead.
+
+### `raw`
+
+Prints Liquid code as text without running it. Useful for showing code examples.
+
+```liquid
+{% raw %}{{ product.title }}{% endraw %}
+```
+
+---
+
+[Liquid tags reference](https://shopify.dev/docs/api/liquid/tags)
+
+[← Back to contents](../README.md)

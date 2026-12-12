@@ -2,12 +2,9 @@
 
 Short, practical notes on building Shopify themes: Liquid, Online Store 2.0, Horizon theme blocks, metafields, and the JavaScript APIs you'll use every day.
 
-Every topic is one short page with four parts:
+Every topic is one short page, split into small parts. Each part has a plain explanation, a small tested example right under it, and the mistakes and surprises that belong to it.
 
-- **What**: what it is, in plain words
-- **Why**: when you'd actually use it in a real store
-- **Code**: a small, tested example you can drop into any theme
-- **Gotchas**: the mistakes and surprises I ran into while learning
+The folders follow the order you'd learn in: the language first, then how a theme is built, then how merchants customize it, and finally JavaScript, tools and performance.
 
 > I'm a front-end developer learning Shopify theme development and documenting it as I go.
 > If you spot a mistake or something outdated, please [open an issue](../../issues).
@@ -29,49 +26,55 @@ Copy them into your theme's `sections/`, `blocks/` or `snippets/` folder.
 
 New topics are added regularly. Checked items are published.
 
-### 01 · Liquid basics
-- [x] [Objects](01-liquid-basics/objects.md)
-- [x] [Tags](01-liquid-basics/tags.md)
-- [ ] [Filters](01-liquid-basics/filters.md)
-- [ ] [`render` vs `include`](01-liquid-basics/render-vs-include.md)
+### [01 · Liquid](01-liquid/README.md)
+- [ ] [Syntax: output vs tags](01-liquid/syntax.md)
+- [x] [Objects](01-liquid/objects.md)
+- [x] [Tags](01-liquid/tags.md)
+- [ ] [Filters](01-liquid/filters.md)
+- [ ] [Operators and truthy values](01-liquid/operators.md)
 
-### 02 · Theme structure
-- [ ] [Theme folders explained](02-theme-structure/folders-explained.md)
+### [02 · Theme structure](02-theme-structure/README.md)
+- [ ] [Theme folders](02-theme-structure/folders.md)
+- [ ] [Layout](02-theme-structure/layout.md)
+- [ ] [JSON templates](02-theme-structure/json-templates.md)
 
-### 03 · Sections and schema
-- [ ] [JSON templates](03-sections-and-schema/json-templates.md)
-- [ ] [Schema settings](03-sections-and-schema/schema-settings.md)
-- [ ] [Blocks and presets](03-sections-and-schema/blocks-and-presets.md)
+### [03 · Building blocks](03-building-blocks/README.md)
+- [ ] [Sections](03-building-blocks/sections.md)
+- [ ] [Theme blocks](03-building-blocks/theme-blocks.md)
+- [ ] [Nested blocks](03-building-blocks/nested-blocks.md)
+- [ ] [Snippets](03-building-blocks/snippets.md)
+- [ ] [Section, block or snippet?](03-building-blocks/when-to-use-which.md)
 
-### 04 · Theme blocks (Horizon)
-- [ ] [Theme blocks](04-theme-blocks-horizon/theme-blocks.md)
-- [ ] [Nested blocks](04-theme-blocks-horizon/nested-blocks.md)
-- [ ] [Section vs block vs snippet](04-theme-blocks-horizon/section-vs-block-vs-snippet.md)
+### [04 · Customization](04-customization/README.md)
+- [ ] [Schema settings](04-customization/schema-settings.md)
+- [ ] [Setting types](04-customization/setting-types.md)
+- [ ] [Presets](04-customization/presets.md)
+- [ ] [Translations](04-customization/translations.md)
 
-### 05 · Metafields and metaobjects
-- [ ] [Metafields](05-metafields-metaobjects/metafields.md)
-- [ ] [Metaobjects](05-metafields-metaobjects/metaobjects.md)
-- [ ] [Dynamic sources](05-metafields-metaobjects/dynamic-sources.md)
+### [05 · Custom data](05-custom-data/README.md)
+- [ ] [Metafields](05-custom-data/metafields.md)
+- [ ] [Metaobjects](05-custom-data/metaobjects.md)
+- [ ] [Dynamic sources](05-custom-data/dynamic-sources.md)
 
-### 06 · JavaScript
-- [ ] [Cart AJAX API](06-javascript/cart-ajax-api.md)
-- [ ] [Section Rendering API](06-javascript/section-rendering-api.md)
+### [06 · JavaScript](06-javascript/README.md)
+- [ ] [Cart AJAX API](06-javascript/cart-api.md)
+- [ ] [Section Rendering API](06-javascript/section-rendering.md)
 - [ ] [Variant picker](06-javascript/variant-picker.md)
 - [ ] [Web components](06-javascript/web-components.md)
 
-### 07 · Tools
-- [ ] [Shopify CLI](07-tools/shopify-cli.md)
-- [ ] [Theme Check](07-tools/theme-check.md)
-- [ ] [Git workflow for themes](07-tools/git-workflow.md)
+### [07 · Workflow](07-workflow/README.md)
+- [ ] [Shopify CLI](07-workflow/shopify-cli.md)
+- [ ] [Theme Check](07-workflow/theme-check.md)
+- [ ] [Git for themes](07-workflow/git.md)
 
-### 08 · Performance
+### [08 · Performance](08-performance/README.md)
 - [ ] [Images](08-performance/images.md)
 - [ ] [Lighthouse](08-performance/lighthouse.md)
 
-### 09 · Extras
-- [ ] [App blocks](09-extras/app-blocks.md)
-- [ ] [Checkout Extensibility](09-extras/checkout-extensibility.md)
-- [ ] [Hydrogen](09-extras/hydrogen.md)
+### [09 · Beyond themes](09-beyond-themes/README.md)
+- [ ] [App blocks](09-beyond-themes/app-blocks.md)
+- [ ] [Checkout Extensibility](09-beyond-themes/checkout-extensibility.md)
+- [ ] [Hydrogen](09-beyond-themes/hydrogen.md)
 
 ---
 
