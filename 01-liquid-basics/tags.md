@@ -79,6 +79,7 @@ Tags decide *what* gets shown: show a "Sold out" badge only when a product is un
 
 - **The tag is `paginate`, not `pagination`.** It wraps a loop: `{% paginate collection.products by 12 %} ... {% endpaginate %}`.
 - **Loops over `collection.products` stop at 50 items** unless you wrap them in `paginate`.
+- **`tablerow` builds the table for you.** It outputs the `<tr>` and `<td>` tags itself, so use it inside a `<table>`. It can work for a table like the cart's, but modern themes like Horizon build the cart with a plain `for` loop instead.
 - **Use `render`, not `include`.** `include` is deprecated. See [`render` vs `include`](render-vs-include.md).
 - **Inside `{% liquid %}` you can't use `{{ }}`.** Use `echo` to print instead.
 
