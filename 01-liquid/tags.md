@@ -245,4 +245,4 @@ Prints Liquid code as text without running it. Useful for showing code examples.
 
 [Liquid tags reference](https://shopify.dev/docs/api/liquid/tags)
 
-[← Back to contents](../README.md) · [Next: Filters →](filters.md)
+[← Previous: Objects](objects.md) · [Next: Filters →](filters.md)

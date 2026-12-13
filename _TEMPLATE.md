@@ -28,4 +28,4 @@ Short explanation.
 
 ---
 
-[← Back to contents](../README.md) · [Next: Next topic →](next-topic.md)
+[← Previous: Previous topic](previous-topic.md) · [Next: Next topic →](next-topic.md)
