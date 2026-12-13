@@ -14,8 +14,7 @@ Short explanation, one to three sentences.
 {% comment %} Small, tested example for this sub-topic only {% endcomment %}
 ```
 
-> [!WARNING]
-> A mistake or surprise that belongs to this sub-topic. Leave it out if there isn't one.
+⚠️ A mistake or surprise that belongs to this sub-topic. Leave it out if there isn't one.
 
 ## Second sub-topic
 
@@ -25,8 +24,7 @@ Short explanation.
 {% comment %} Example {% endcomment %}
 ```
 
-> [!TIP]
-> Optional: a good practice or shortcut.
+💡 Optional: a good practice or shortcut.
 
 ---
 

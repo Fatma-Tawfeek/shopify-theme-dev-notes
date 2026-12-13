@@ -22,8 +22,7 @@ Turn a price in cents into a formatted price.
 {{ product.price | money_with_currency }}     → $99.95 USD
 ```
 
-> [!WARNING]
-> The format comes from the store's currency settings, not from your code. The same filter shows `99.95 EGP` in an Egyptian store.
+⚠️ The format comes from the store's currency settings, not from your code. The same filter shows `99.95 EGP` in an Egyptian store.
 
 ## String filters
 
@@ -37,8 +36,7 @@ Change text: case, length, and parts of it.
 {{ 'Summer Sale' | handleize }}                              → summer-sale
 ```
 
-> [!WARNING]
-> `remove` deletes every match, not just the first one. Use `remove_first` to delete only the first.
+⚠️ `remove` deletes every match, not just the first one. Use `remove_first` to delete only the first.
 
 ## Array filters
 
@@ -51,8 +49,7 @@ Work with lists, like a product's tags.
 {{ product.tags | first }}           → Tag1
 ```
 
-> [!WARNING]
-> Printing a list without `join` glues the items together with no spaces.
+⚠️ Printing a list without `join` glues the items together with no spaces.
 
 ## Math filters
 
@@ -67,8 +64,7 @@ Do calculations and rounding.
 {{ 7 | divided_by: 2.0 }}     → 3.5
 ```
 
-> [!WARNING]
-> Dividing by a whole number rounds down: `7 | divided_by: 2` gives `3`. Divide by `2.0` to keep the decimal.
+⚠️ Dividing by a whole number rounds down: `7 | divided_by: 2` gives `3`. Divide by `2.0` to keep the decimal.
 
 ## Media filters
 
@@ -85,11 +81,9 @@ Turn an image into a URL or a full `<img>` tag.
 → <img src="..." srcset="..." width="600" height="600" alt="Rose Oud">
 ```
 
-> [!WARNING]
-> `image_url` needs a `width` or a `height`. Without one, Shopify returns an error.
+⚠️ `image_url` needs a `width` or a `height`. Without one, Shopify returns an error.
 
-> [!TIP]
-> `image_tag` adds `srcset`, `width`, `height` and `alt` for you, which helps both speed and accessibility.
+💡 `image_tag` adds `srcset`, `width`, `height` and `alt` for you, which helps both speed and accessibility.
 
 ## URL and HTML filters
 
@@ -127,8 +121,7 @@ You can use more than one filter on the same value. They run from left to right,
 → Tag1 Tag2 Tag3 → Tag1, Tag2, Tag3 → TAG1, TAG2, TAG3
 ```
 
-> [!WARNING]
-> Order matters. `{{ product.price | append: ' (VAT included)' | money }}` breaks, because `money` gets text instead of a number.
+⚠️ Order matters. `{{ product.price | append: ' (VAT included)' | money }}` breaks, because `money` gets text instead of a number.
 
 ---
 

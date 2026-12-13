@@ -41,8 +41,7 @@ Tags decide *what* gets shown: a "Sold out" badge only when a product is unavail
 {% endcase %}
 ```
 
-> [!TIP]
-> `unless` means "if not". `{% unless customer %}` reads easier than `{% if customer == blank %}`.
+💡 `unless` means "if not". `{% unless customer %}` reads easier than `{% if customer == blank %}`.
 
 ## Iteration tags
 
@@ -56,8 +55,7 @@ Loops through a list. Inside it, `forloop` tells you the current position.
 {% endfor %}
 ```
 
-> [!WARNING]
-> A loop over `collection.products` stops at 50 items unless you wrap it in `paginate`.
+⚠️ A loop over `collection.products` stops at 50 items unless you wrap it in `paginate`.
 
 ### `continue` and `break`
 
@@ -71,8 +69,7 @@ Loops through a list. Inside it, `forloop` tells you the current position.
 {% endfor %}
 ```
 
-> [!WARNING]
-> `forloop.index` counts every item, including the ones you skipped. This loop stops at the 4th product in the collection, not after showing 4 available ones.
+⚠️ `forloop.index` counts every item, including the ones you skipped. This loop stops at the 4th product in the collection, not after showing 4 available ones.
 
 ### `paginate`
 
@@ -87,8 +84,7 @@ Splits a long list into pages.
 {% endpaginate %}
 ```
 
-> [!WARNING]
-> The tag is `paginate`, not `pagination`.
+⚠️ The tag is `paginate`, not `pagination`.
 
 ### `tablerow`
 
@@ -102,8 +98,7 @@ Loops through a list and builds an HTML table.
 </table>
 ```
 
-> [!WARNING]
-> `tablerow` outputs the `<tr>` and `<td>` tags itself, so put it inside a `<table>`. Modern themes like Horizon rarely use it and build layouts with a plain `for` loop instead.
+⚠️ `tablerow` outputs the `<tr>` and `<td>` tags itself, so put it inside a `<table>`. Modern themes like Horizon rarely use it and build layouts with a plain `for` loop instead.
 
 ## Variable tags
 
@@ -127,8 +122,7 @@ Stores a whole block of content, built from several values, tags or HTML.
 <p>{{ welcome }}</p>
 ```
 
-> [!WARNING]
-> `capture` keeps the spaces and line breaks inside it. Write `{%- capture -%}` with dashes, or print it with `| strip`.
+⚠️ `capture` keeps the spaces and line breaks inside it. Write `{%- capture -%}` with dashes, or print it with `| strip`.
 
 ### `increment`
 
@@ -149,11 +143,9 @@ Brings a snippet into the page, usually inside a section.
 {% render 'price', product: product %}
 ```
 
-> [!WARNING]
-> A rendered snippet can't see your variables. Pass everything it needs, like `product: product` above.
+⚠️ A rendered snippet can't see your variables. Pass everything it needs, like `product: product` above.
 
-> [!WARNING]
-> Use `render`, not `include`. `include` is deprecated.
+⚠️ Use `render`, not `include`. `include` is deprecated.
 
 ### `section`, `layout` and `content_for`
 
@@ -173,8 +165,7 @@ Hold a section's, block's or snippet's own CSS and JS. Shopify bundles them and 
 {% endjavascript %}
 ```
 
-> [!WARNING]
-> Liquid doesn't work inside `stylesheet` or `javascript`. For CSS that depends on settings, use `style` (below).
+⚠️ Liquid doesn't work inside `stylesheet` or `javascript`. For CSS that depends on settings, use `style` (below).
 
 ## HTML tags
 
@@ -222,8 +213,7 @@ Notes that never reach the page.
 %}
 ```
 
-> [!WARNING]
-> Inside `{% liquid %}` you can't use `{{ }}`. Use `echo` instead.
+⚠️ Inside `{% liquid %}` you can't use `{{ }}`. Use `echo` instead.
 
 ### `raw`
 

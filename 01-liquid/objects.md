@@ -29,11 +29,9 @@ Available in almost every Liquid file (everywhere except `assets/`): `shop`, `ca
 {% endif %}
 ```
 
-> [!WARNING]
-> `customer` is empty for guests. Always wrap it in `{% if customer %}` before using its properties.
+⚠️ `customer` is empty for guests. Always wrap it in `{% if customer %}` before using its properties.
 
-> [!WARNING]
-> `settings` holds theme settings only. Section settings live in `section.settings`, and block settings in `block.settings`.
+⚠️ `settings` holds theme settings only. Section settings live in `section.settings`, and block settings in `block.settings`.
 
 ## Template objects
 
@@ -44,11 +42,9 @@ Available only on the matching page: `product` on product pages, `collection` on
 <p>{{ product.price | money }}</p>
 ```
 
-> [!WARNING]
-> Prices are in cents. `{{ product.price }}` outputs `2500`, not `25.00`. Always add the `money` filter.
+⚠️ Prices are in cents. `{{ product.price }}` outputs `2500`, not `25.00`. Always add the `money` filter.
 
-> [!WARNING]
-> `product` is empty outside product pages. To show a product somewhere else, add a `product` setting to your section's schema.
+⚠️ `product` is empty outside product pages. To show a product somewhere else, add a `product` setting to your section's schema.
 
 ## Nested objects
 
