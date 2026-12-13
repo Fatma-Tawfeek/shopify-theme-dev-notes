@@ -27,7 +27,7 @@ Copy them into your theme's `sections/`, `blocks/` or `snippets/` folder.
 New topics are added regularly. Checked items are published.
 
 ### [01 · Liquid](01-liquid/README.md)
-- [ ] [Syntax: output vs tags](01-liquid/syntax.md)
+- [x] [Syntax: output vs tags](01-liquid/syntax.md)
 - [x] [Objects](01-liquid/objects.md)
 - [x] [Tags](01-liquid/tags.md)
 - [x] [Filters](01-liquid/filters.md)
