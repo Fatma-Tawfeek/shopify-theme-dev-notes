@@ -92,4 +92,4 @@ Save this as `sections/objects-demo.liquid`, then add it to a product page from 
 
 Custom structured data lives in [05 · Custom data](../05-custom-data/README.md) · [Liquid objects reference](https://shopify.dev/docs/api/liquid/objects)
 
-[← Back to contents](../README.md)
+[← Back to contents](../README.md) · [Next: Tags →](tags.md)

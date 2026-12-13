@@ -90,4 +90,4 @@ Liquid runs only in `.liquid` files: layouts, sections, blocks, snippets and Liq
 
 [Liquid basics reference](https://shopify.dev/docs/api/liquid/basics)
 
-[← Back to contents](../README.md)
+[← Back to contents](../README.md) · [Next: Objects →](objects.md)
