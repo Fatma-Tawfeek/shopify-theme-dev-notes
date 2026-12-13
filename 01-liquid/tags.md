@@ -200,6 +200,24 @@ Notes that never reach the page.
 {% comment %} This text is not rendered {% endcomment %}
 ```
 
+### `doc`
+
+Documents a snippet: what it does, which parameters it takes, and how to call it. Nothing inside it reaches the page, but editors use it for autocomplete and Theme Check uses it to catch wrong parameters.
+
+```liquid
+{% doc %}
+  Renders a product price.
+
+  @param {product} product - The product to show
+  @param {boolean} [show_compare] - Optional. Shows the old price when on sale
+
+  @example
+  {% render 'price', product: product, show_compare: true %}
+{% enddoc %}
+```
+
+💡 Square brackets `[ ]` mark an optional parameter.
+
 ### `liquid` and `echo`
 
 `liquid` lets you write many tags in one block without delimiters. Use `echo` to print inside it.
