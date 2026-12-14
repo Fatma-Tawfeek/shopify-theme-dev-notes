@@ -127,4 +127,4 @@ You can use more than one filter on the same value. They run from left to right,
 
 Translation filter `t`: see [Translations](../04-customization/translations.md) · [Liquid filters reference](https://shopify.dev/docs/api/liquid/filters)
 
-[← Previous: Tags](tags.md)
+[← Previous: Tags](tags.md) · [Next: Operators →](operators.md)
