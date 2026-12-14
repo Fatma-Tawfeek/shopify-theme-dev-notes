@@ -180,6 +180,34 @@ Generates Shopify forms, such as add to cart, contact and login, with the right 
 {% endform %}
 ```
 
+The first line has three parts:
+
+```liquid
+{% form   'product',   product %}
+   ①         ②           ③
+```
+
+1. `form`: the tag name.
+2. `'product'`: the **form type**, a string in quotes. It tells Shopify what the form does, so it sets the right `action`. Other types include `'contact'` and `'customer_login'`.
+3. `product`: the **object** the form belongs to, with no quotes because it's a variable. Shopify uses its ID.
+
+💡 Not every form type needs an object. A contact form isn't tied to anything: `{% form 'contact' %}`.
+
+The browser receives a normal HTML form. Shopify adds the `method`, the `action`, an `id`, a `class` and hidden fields, and keeps your content as it is:
+
+```html
+<form method="post" action="/cart/add" id="product_form_6786188247105"
+      class="shopify-product-form" enctype="multipart/form-data">
+  <input type="hidden" name="form_type" value="product">
+  <input type="hidden" name="utf8" value="✓">
+
+  <input type="hidden" name="id" value="41234567890">
+  <button type="submit">Add to cart</button>
+</form>
+```
+
+💡 The `id` input you add is the variant ID. It tells Shopify which variant to add to the cart.
+
 ### `style`
 
 Outputs a `<style>` tag where Liquid works. The theme editor updates it live when a merchant changes a setting.
