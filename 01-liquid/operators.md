@@ -89,4 +89,4 @@ In a condition, only two values count as false: `false` and `nil` (nothing). Eve
 
 [Liquid operators reference](https://shopify.dev/docs/api/liquid/basics#operators)
 
-[← Previous: Filters](filters.md)
+[← Previous: Filters](filters.md) · [Next: Theme folders →](../02-theme-structure/folders.md)

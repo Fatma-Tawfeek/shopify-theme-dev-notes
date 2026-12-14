@@ -34,7 +34,7 @@ New topics are added regularly. Checked items are published.
 - [x] [Operators and truthy values](01-liquid/operators.md)
 
 ### [02 · Theme structure](02-theme-structure/README.md)
-- [ ] [Theme folders](02-theme-structure/folders.md)
+- [x] [Theme folders](02-theme-structure/folders.md)
 - [ ] [Layout](02-theme-structure/layout.md)
 - [ ] [JSON templates](02-theme-structure/json-templates.md)
 
