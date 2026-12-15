@@ -92,4 +92,4 @@ In a Liquid template, use the `layout` tag:
 
 [Layouts reference](https://shopify.dev/docs/storefronts/themes/architecture/layouts)
 
-[← Previous: Theme folders](folders.md)
+[← Previous: Theme folders](folders.md) · [Next: JSON templates →](json-templates.md)
