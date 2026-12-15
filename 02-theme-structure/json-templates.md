@@ -109,4 +109,4 @@ Merchants then choose the template for each product in the Shopify admin.
 
 [JSON templates reference](https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates)
 
-[← Previous: Layout](layout.md)
+[← Previous: Layout](layout.md) · [Next: Sections →](../03-building-blocks/sections.md)

@@ -39,7 +39,7 @@ New topics are added regularly. Checked items are published.
 - [x] [JSON templates](02-theme-structure/json-templates.md)
 
 ### [03 · Building blocks](03-building-blocks/README.md)
-- [ ] [Sections](03-building-blocks/sections.md)
+- [x] [Sections](03-building-blocks/sections.md)
 - [ ] [Theme blocks](03-building-blocks/theme-blocks.md)
 - [ ] [Nested blocks](03-building-blocks/nested-blocks.md)
 - [ ] [Snippets](03-building-blocks/snippets.md)
