@@ -109,4 +109,4 @@ More in [Translations](../04-customization/translations.md).
 
 [Theme architecture reference](https://shopify.dev/docs/storefronts/themes/architecture)
 
-[← Previous: Operators](../01-liquid/operators.md)
+[← Previous: Operators](../01-liquid/operators.md) · [Next: Layout →](layout.md)

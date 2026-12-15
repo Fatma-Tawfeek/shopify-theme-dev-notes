@@ -35,7 +35,7 @@ New topics are added regularly. Checked items are published.
 
 ### [02 · Theme structure](02-theme-structure/README.md)
 - [x] [Theme folders](02-theme-structure/folders.md)
-- [ ] [Layout](02-theme-structure/layout.md)
+- [x] [Layout](02-theme-structure/layout.md)
 - [ ] [JSON templates](02-theme-structure/json-templates.md)
 
 ### [03 · Building blocks](03-building-blocks/README.md)
