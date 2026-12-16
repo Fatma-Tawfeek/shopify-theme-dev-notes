@@ -40,7 +40,7 @@ New topics are added regularly. Checked items are published.
 
 ### [03 · Building blocks](03-building-blocks/README.md)
 - [x] [Sections](03-building-blocks/sections.md)
-- [ ] [Theme blocks](03-building-blocks/theme-blocks.md)
+- [x] [Theme blocks](03-building-blocks/theme-blocks.md)
 - [ ] [Nested blocks](03-building-blocks/nested-blocks.md)
 - [ ] [Snippets](03-building-blocks/snippets.md)
 - [ ] [Section, block or snippet?](03-building-blocks/when-to-use-which.md)

@@ -115,4 +115,4 @@ document.addEventListener('shopify:section:load', (event) => {
 
 [Sections reference](https://shopify.dev/docs/storefronts/themes/architecture/sections)
 
-[← Previous: JSON templates](../02-theme-structure/json-templates.md)
+[← Previous: JSON templates](../02-theme-structure/json-templates.md) · [Next: Theme blocks →](theme-blocks.md)
